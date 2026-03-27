@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Complaint {
+  id             String   @id @default(cuid())
+  language       String   // e.g., 'en', 'hi', 'te'
+  rawText        String   // the original complaint text from the user
+  incidentType   String?  // extracted by AI
+  location       String?  // extracted by AI
+  suspectDetails String?  // extracted by AI
+  status         String   @default("PENDING") // PENDING, REVIEWED, SUBMITTED
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
